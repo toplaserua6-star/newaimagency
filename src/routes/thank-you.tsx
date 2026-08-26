@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { useEffect } from "react";
 
 import { Header } from "@/components/site/header";
 import { Footer } from "@/components/site/footer";
@@ -24,6 +25,11 @@ export const Route = createFileRoute("/thank-you")({
 });
 
 function ThankYou() {
+  useEffect(() => {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    gtag?.("event", "conversion", { send_to: "AW-18143408475/opBlCI2ii-gcENviuctD" });
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
